@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numeri estratti – Tombola</title>
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Nunito:wght@500;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/estratti.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header>
+    <img src="assets/images/logo_plp.jpg" alt="Passion Lab Polimi" class="logo">
+    <h1>🎄 Tombola di Natale 🎄</h1>
+  </header>
+  <p id="warning" class="warning" role="alert" hidden></p>
+  <main class="history">
+    <section class="panel" aria-labelledby="history-title">
+      <h2 id="history-title">Numeri estratti</h2>
+      <dl class="stats">
+        <div><dt>Ultimo</dt><dd id="stat-last">–</dd></div>
+        <div><dt>Estratti</dt><dd id="stat-drawn">0</dd></div>
+        <div><dt>Disponibili</dt><dd id="stat-left">90</dd></div>
+      </dl>
+      <div class="actions">
+        <a href="index.html" class="btn primary">TORNA ALLA TOMBOLA</a>
+        <button id="refresh" class="btn">AGGIORNA</button>
+      </div>
+      <p id="updated" class="message" aria-live="polite"></p>
+      <ol id="history" class="balls"></ol>
+    </section>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/estratti.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tombola di Natale</title>
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Nunito:wght@500;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header>
+    <img src="assets/images/logo_plp.jpg" alt="Passion Lab Polimi" class="logo">
+    <h1>🎄 Tombola di Natale 🎄</h1>
+  </header>
+  <p id="warning" class="warning" role="alert" hidden></p>
+  <main class="game">
+    <section class="stage" aria-label="Estrazione">
+      <div class="bauble" id="bauble"><span id="number" aria-live="polite">?</span></div>
+      <p id="message" class="message">Premi il pulsante per iniziare</p>
+      <button id="draw" class="btn primary">ESTRAI NUMERO</button>
+      <div class="actions">
+        <button id="last" class="btn">ULTIMO NUMERO</button>
+        <a href="estratti.html" class="btn">NUMERI ESTRATTI</a>
+        <button id="reset" class="btn danger">RESET PARTITA</button>
+      </div>
+    </section>
+    <div class="side">
+    <section class="panel" aria-labelledby="board-title">
+      <h2 id="board-title">Tabellone</h2>
+      <dl class="stats">
+        <div><dt>Ultimo</dt><dd id="stat-last">–</dd></div>
+        <div><dt>Estratti</dt><dd id="stat-drawn">0</dd></div>
+        <div><dt>Disponibili</dt><dd id="stat-left">90</dd></div>
+      </dl>
+      <progress id="progress" max="90" value="0" aria-label="Avanzamento"></progress>
+      <p id="progress-text">0/90</p>
+      <ol id="board" class="board"></ol>
+    </section>
+    </div>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

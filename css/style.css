@@ -1,0 +1,419 @@
+/* Palette: verde pino + rosso, giallo e blu del logo PLP */
+:root {
+  --night: #10271f;
+  --red: #e0504f;
+  --gold: #f4d35e;
+  --blue: #4a9bdc;
+  --snow: #fffdf7
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+[hidden] {
+  display: none !important
+}
+
+html {
+  background: #0b1c22
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--snow);
+  text-align: center;
+  padding-bottom: 2rem
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(../assets/images/sfondo.svg) center bottom/cover
+}
+
+.gifts {
+  align-self: stretch;
+  flex: 1;
+  min-height: 14rem;
+  background: url(../assets/images/regali.svg) center bottom/contain no-repeat
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem
+}
+
+.logo {
+  width: clamp(3.5rem, 10vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%
+}
+
+h1,
+h2 {
+  font-family: Limelight, Georgia, serif;
+  font-weight: 400;
+  color: var(--gold)
+}
+
+h1 {
+  font-size: clamp(1.6rem, 5vw, 3.2rem)
+}
+
+h2 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  margin-bottom: .8rem
+}
+
+main {
+  width: min(100% - 1.5rem, 76rem);
+  margin: auto
+}
+
+.game {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem
+}
+
+/* Pallina di Natale con anello nei colori del logo */
+.bauble {
+  position: relative;
+  width: clamp(14rem, 70vw, 25rem);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin-top: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: clamp(.8rem, 3vw, 1.3rem) solid transparent;
+  background: radial-gradient(circle, var(--snow) 70%, #f1eadb) padding-box, conic-gradient(var(--red) 25%, var(--gold) 0 50%, var(--blue) 0 75%, var(--red) 0) border-box;
+  box-shadow: 0 1.5rem 3rem #0008
+}
+
+.bauble::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + .6rem);
+  width: 22%;
+  height: 1.6rem;
+  border-radius: .4rem .4rem 0 0;
+  background: repeating-linear-gradient(90deg, #b98d22, var(--gold) 8px)
+}
+
+#number {
+  font-family: Limelight, Georgia, serif;
+  font-size: clamp(7rem, 34vw, 12rem);
+  line-height: 1;
+  color: #b8292f
+}
+
+.bauble.rolling {
+  animation: swing .25s linear infinite
+}
+
+.bauble.reveal {
+  animation: pop .7s cubic-bezier(.2, 1.8, .4, 1)
+}
+
+.message {
+  min-height: 1.5em;
+  font-size: clamp(1rem, 2.5vw, 1.25rem)
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .6rem 1.1rem;
+  border: 2px solid var(--gold);
+  border-radius: 3rem;
+  background: #ffffff14;
+  color: var(--snow);
+  font: 800 1rem Nunito, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .15s
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px)
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed
+}
+
+.primary {
+  background: var(--red);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  box-shadow: 0 .35rem 0 #8f2429
+}
+
+.stage .primary {
+  width: min(100%, 24rem);
+  min-height: 4rem
+}
+
+.danger {
+  border-color: var(--red)
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  justify-content: center
+}
+
+.panel {
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  border-radius: 1.5rem;
+  background: #10271fd9;
+  border: 1px solid #f4d35e66
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+  margin-bottom: 1rem
+}
+
+.stats dd {
+  font: 2rem Limelight, Georgia, serif;
+  color: var(--gold)
+}
+
+progress {
+  width: 100%;
+  height: .9rem;
+  accent-color: var(--red)
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(.15rem, .8vw, .4rem);
+  list-style: none;
+  margin-top: .8rem
+}
+
+.board li {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff12;
+  color: #ffffff80;
+  font-size: clamp(.75rem, 2.6vw, 1.05rem);
+  font-weight: 800
+}
+
+.board li.out {
+  background: var(--gold);
+  color: var(--night)
+}
+
+.board li.latest {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--snow);
+  animation: pop .7s
+}
+
+.warning {
+  margin: 0 1rem 1rem;
+  padding: .7rem;
+  border-radius: .6rem;
+  background: var(--gold);
+  color: var(--night)
+}
+
+.finished .bauble {
+  box-shadow: 0 0 4rem var(--gold)
+}
+
+.finished .message {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 1.5rem
+}
+
+/* Tablet */
+@media(min-width:40rem) {
+  .bauble {
+    width: 22rem
+  }
+}
+
+/* Laptop e desktop: tutto scala con larghezza e altezza dello schermo */
+@media(min-width:62rem) {
+  html {
+    font-size: clamp(12px, min(1.1vw, 1.85vh), 22px)
+  }
+
+  body {
+    padding: .5rem 0
+  }
+
+  header {
+    padding: .4rem
+  }
+
+  .logo {
+    width: 3.8rem
+  }
+
+  h1 {
+    font-size: 2.6rem
+  }
+
+  h2 {
+    font-size: 1.8rem
+  }
+
+  main {
+    margin: 0 auto
+  }
+
+  .game {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center
+  }
+
+  .stage,
+  .side {
+    width: 100%
+  }
+
+  .stage {
+    justify-content: center;
+    gap: .7rem
+  }
+
+  .bauble {
+    width: 18rem
+  }
+
+  #number {
+    font-size: 10rem
+  }
+
+  .message {
+    font-size: 1.2rem
+  }
+
+  .stage .primary {
+    min-height: 3.5rem;
+    font-size: 1.4rem
+  }
+
+  .gifts {
+    flex: none;
+    height: 12rem;
+    min-height: 0
+  }
+
+  .board {
+    max-width: 31rem;
+    margin-inline: auto
+  }
+
+  .board li {
+    font-size: 1.05rem
+  }
+}
+
+@keyframes swing {
+  25% {
+    transform: rotate(4deg)
+  }
+
+  75% {
+    transform: rotate(-4deg)
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(.6)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important
+  }
+
+  #snow {
+    display: none
+  }
+}
+
+/* Tre pulsanti sotto ESTRAI NUMERO: bordi nei colori del logo PLP */
+.stage .actions .btn {
+  border-width: 3px;
+  background: #10271ff2
+}
+
+.stage .actions .btn:nth-child(1) {
+  border-color: var(--blue)
+}
+
+.stage .actions .btn:nth-child(2) {
+  border-color: var(--gold)
+}
+
+.stage .actions .btn:nth-child(3) {
+  border-color: var(--red)
+}
+
+.stage .actions .btn:disabled {
+  opacity: .7
+}

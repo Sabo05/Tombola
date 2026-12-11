@@ -1,0 +1,8 @@
+/* Storico: palline in ordine di estrazione */
+.history{max-width:60rem}
+.balls{display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:.8rem;list-style:none;margin-top:1rem}
+.balls li{display:flex;flex-direction:column;align-items:center;gap:.25rem;font-size:.75rem}
+.balls b{display:grid;place-items:center;width:4.2rem;aspect-ratio:1;border-radius:50%;border:.4rem solid var(--red);background:var(--snow);color:var(--night);font-size:1.5rem}
+.balls li:nth-child(3n+2) b{border-color:var(--gold)}
+.balls li:nth-child(3n) b{border-color:var(--blue)}
+.balls li.latest b{width:5rem;font-size:2rem;background:var(--gold);box-shadow:0 0 1.5rem var(--gold)}
